@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Studio for Playdate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath d=%22M1 1h6v6H1z%22 fill=%22%23ffc833%22/%3E%3Cpath d=%22M2 2h1v1H2zM5 2h1v1H5zM2 5h4v1H2z%22/%3E%3C/svg%3E">
+</head>
+<body>
+  <header>
+    <h1>Pixel Studio <span>for Playdate</span></h1>
+    <p>Turn a drawing into pixel art, fix it up, and save it for your game. Your pictures never leave this computer.</p>
+  </header>
+
+  <section class="start">
+    <label class="big-button">
+      📷 Pick a picture
+      <input id="file" type="file" accept="image/*" hidden>
+    </label>
+    <button id="blank" class="big-button">✏️ Start blank</button>
+    <button id="sample" class="big-button quiet">Try a sample</button>
+    <span class="hint">or drop a picture anywhere, or paste one</span>
+  </section>
+
+  <section class="size">
+    <label>What is it?
+      <select id="preset">
+        <option value="400x240">Title card (400 × 240)</option>
+        <option value="350x155">Game list card (350 × 155)</option>
+        <option value="32x32">Icon (32 × 32)</option>
+        <option value="16x16" selected>Sprite (16 × 16)</option>
+        <option value="32x32s">Big sprite (32 × 32)</option>
+        <option value="8x8">Tile (8 × 8)</option>
+        <option value="custom">Other size…</option>
+      </select>
+    </label>
+    <span id="custom" hidden>
+      <input id="cw" type="number" min="1" max="400" value="64" aria-label="width"> ×
+      <input id="ch" type="number" min="1" max="240" value="64" aria-label="height">
+    </span>
+  </section>
+
+  <main>
+    <aside id="settings" class="panel" hidden>
+      <h2>From your picture</h2>
+      <label>Darkness <input id="cutoff" type="range" min="40" max="250" value="170"></label>
+      <label>Thicker lines <input id="thicken" type="range" min="0" max="6" value="0"></label>
+      <label>Remove specks <input id="specks" type="range" min="0" max="20" value="3"></label>
+      <label>Shading
+        <select id="shading">
+          <option value="none">None (just lines)</option>
+          <option value="dots">Dots</option>
+          <option value="pattern">Pattern</option>
+        </select>
+      </label>
+      <label>Fit
+        <select id="fit">
+          <option value="contain">Show the whole picture</option>
+          <option value="cover">Fill it up (trims the sides)</option>
+          <option value="stretch">Stretch</option>
+        </select>
+      </label>
+      <label>Space around <input id="margin" type="range" min="0" max="30" value="0"></label>
+      <label class="check"><input id="crop" type="checkbox" checked> Zoom in on the drawing</label>
+      <label class="check"><input id="invert" type="checkbox"> Swap black and white</label>
+      <label class="check"><input id="clear" type="checkbox"> See-through outside</label>
+      <p class="note">Changing these redraws from your picture. Undo brings your changes back.</p>
+      <img id="original" alt="your picture">
+    </aside>
+
+    <section class="editor">
+      <div class="tools" role="toolbar">
+        <button data-tool="black" class="on" title="Draw black (B)">⬛ Black</button>
+        <button data-tool="white" title="Draw white (W)">⬜ White</button>
+        <button data-tool="clear" title="See-through (E)">▦ See-through</button>
+        <button data-tool="fill" title="Fill (F)">🪣 Fill</button>
+        <span class="gap"></span>
+        <button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+        <button id="flip" title="Flip sideways">⇋ Flip</button>
+        <button id="grid" title="Grid">#</button>
+        <button id="zoomout" title="Smaller">−</button>
+        <button id="zoomin" title="Bigger">+</button>
+      </div>
+      <div class="stage"><canvas id="canvas"></canvas></div>
+    </section>
+
+    <aside class="panel save">
+      <h2>Real size</h2>
+      <div class="previews">
+        <canvas id="real"></canvas>
+        <canvas id="real2"></canvas>
+      </div>
+      <p class="note" id="dims"></p>
+      <label>Name <input id="name" value="sprite"></label>
+      <button id="download" class="big-button">💾 Save PNG</button>
+      <p class="note">Black, white and see-through, just like the Playdate.</p>
+    </aside>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
